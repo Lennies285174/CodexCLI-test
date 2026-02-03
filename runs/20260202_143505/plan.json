@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Add hello world entry point",
+      "description": "Create or update the main entry file to print \"hello world\" to stdout when run.",
+      "acceptance": "Running the program outputs exactly: hello world"
+    },
+    {
+      "id": "T2",
+      "title": "Verify execution",
+      "description": "Run the program from the project root to confirm the output.",
+      "acceptance": "Command completes successfully and displays the expected output."
+    }
+  ]
+}

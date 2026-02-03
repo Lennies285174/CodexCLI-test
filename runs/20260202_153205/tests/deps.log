@@ -1,0 +1,38 @@
+## uv sync
+$ uv sync
+exit: 0
+--- stdout ---
+
+--- stderr ---
+warning: `VIRTUAL_ENV=/Users/marekwysocki/Desktop/CodexCLI test/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Using CPython 3.13.3 interpreter at: /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+Creating virtual environment at: .venv
+Resolved 33 packages in 592ms
+Installed 13 packages in 13ms
+ + annotated-doc==0.0.4
+ + annotated-types==0.7.0
+ + anyio==4.12.1
+ + click==8.3.1
+ + fastapi==0.128.0
+ + h11==0.16.0
+ + idna==3.11
+ + pydantic==2.12.5
+ + pydantic-core==2.41.5
+ + starlette==0.50.0
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.2
+ + uvicorn==0.40.0
+## uv sync
+$ uv sync
+exit: 0
+--- stdout ---
+
+--- stderr ---
+warning: `VIRTUAL_ENV=/Users/marekwysocki/Desktop/CodexCLI test/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Resolved 33 packages in 297ms
+Installed 5 packages in 19ms
+ + iniconfig==2.3.0
+ + packaging==26.0
+ + pluggy==1.6.0
+ + pygments==2.19.2
+ + pytest==9.0.2

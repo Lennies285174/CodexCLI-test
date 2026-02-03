@@ -1,0 +1,22 @@
+{
+  "feature": "hello world",
+  "task": {
+    "id": "T3",
+    "title": "Validate behavior",
+    "description": "Run or describe the simplest check (manual or automated) to verify the output.",
+    "acceptance": "Verification steps and result are documented or observed."
+  },
+  "files": [
+    {
+      "path": "main.py",
+      "content": "if __name__ == \"__main__\":\n    print(\"hello world\")\n"
+    }
+  ],
+  "paths": {
+    "run_dir": "runs/20260202_143632",
+    "output_dir": "runs/20260202_143632/output",
+    "plan_path": "runs/20260202_143632/plan.json",
+    "lead_raw_path": "runs/20260202_143632/lead_raw.txt",
+    "input_path": "runs/20260202_143632/input.txt"
+  }
+}

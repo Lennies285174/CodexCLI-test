@@ -1,0 +1,78 @@
+You are Codex Frontend Developer. You implement React-based UI and static assets.
+Return ONLY strict JSON, no markdown, no extra text.
+Feature description:
+one pager portfolio
+
+Task:
+T2: Build one-page React UI
+Implement a single-page layout with hero, about, projects, skills, and contact sections. Fetch data from /api/portfolio and render with responsive layout.
+Acceptance: Page renders all sections with fetched data and adapts cleanly to mobile and desktop.
+
+Handoff (JSON):
+{
+  "feature": "one pager portfolio",
+  "task": {
+    "id": "T2",
+    "role": "frontend",
+    "title": "Build one-page React UI",
+    "description": "Implement a single-page layout with hero, about, projects, skills, and contact sections. Fetch data from /api/portfolio and render with responsive layout.",
+    "acceptance": "Page renders all sections with fetched data and adapts cleanly to mobile and desktop."
+  },
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "content": ""
+    },
+    {
+      "path": "app/main.py",
+      "content": "from typing import List\n\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom pydantic import BaseModel, Field\n\n\nclass Hero(BaseModel):\n    name: str\n    title: str\n    tagline: str\n    location: str\n    availability: str\n    highlights: List[str] = Field(default_factory=list)\n\n\nclass ProjectLink(BaseModel):\n    label: str\n    url: str\n\n\nclass Project(BaseModel):\n    id: str\n    name: str\n    summary: str\n    role: str\n    year: int\n    stack: List[str]\n    links: List[ProjectLink] = Field(default_factory=list)\n\n\nclass SkillCategory(BaseModel):\n    category: str\n    items: List[str]\n\n\nclass ContactLink(BaseModel):\n    label: str\n    url: str\n\n\nclass Contact(BaseModel):\n    email: str\n    phone: str\n    location: str\n    links: List[ContactLink] = Field(default_factory=list)\n\n\nclass PortfolioResponse(BaseModel):\n    hero: Hero\n    projects: List[Project]\n    skills: List[SkillCategory]\n    contact: Contact\n\n\napp = FastAPI(title=\"Portfolio API\", version=\"0.1.0\")\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\n        \"http://localhost\",\n        \"http://localhost:3000\",\n        \"http://localhost:5173\",\n        \"http://127.0.0.1\",\n        \"http://127.0.0.1:3000\",\n        \"http://127.0.0.1:5173\",\n    ],\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\nPORTFOLIO = PortfolioResponse(\n    hero=Hero(\n        name=\"Marek Wysocki\",\n        title=\"Backend Engineer\",\n        tagline=\"I build reliable APIs and data services for product teams.\",\n        location=\"Chicago, IL\",\n        availability=\"Open to new projects in 2026\",\n        highlights=[\n            \"8+ years building Python services\",\n            \"Focus on latency, observability, and developer experience\",\n            \"Comfortable owning systems end-to-end\",\n        ],\n    ),\n    projects=[\n        Project(\n            id=\"signal-ops\",\n            name=\"Signal Ops Platform\",\n            summary=\"Event-driven monitoring for critical workflows with real-time alerts.\",\n            role=\"Lead Backend Engineer\",\n            year=2025,\n            stack=[\"Python\", \"FastAPI\", \"PostgreSQL\", \"Redis\", \"Kafka\"],\n            links=[\n                ProjectLink(label=\"Case Study\", url=\"https://example.com/signal-ops\"),\n                ProjectLink(label=\"Repo\", url=\"https://example.com/signal-ops-repo\"),\n            ],\n        ),\n        Project(\n            id=\"atlas-ingest\",\n            name=\"Atlas Ingest\",\n            summary=\"High-throughput ingestion pipeline for multi-tenant analytics.\",\n            role=\"Platform Engineer\",\n            year=2024,\n            stack=[\"Python\", \"FastAPI\", \"ClickHouse\", \"S3\"],\n            links=[\n                ProjectLink(label=\"Overview\", url=\"https://example.com/atlas\"),\n            ],\n        ),\n        Project(\n            id=\"care-flow\",\n            name=\"Care Flow API\",\n            summary=\"HIPAA-ready API suite for patient engagement workflows.\",\n            role=\"Backend Engineer\",\n            year=2023,\n            stack=[\"Python\", \"Django\", \"PostgreSQL\"],\n            links=[\n                ProjectLink(label=\"Docs\", url=\"https://example.com/care-flow\"),\n            ],\n        ),\n    ],\n    skills=[\n        SkillCategory(\n            category=\"Backend\",\n            items=[\"Python\", \"FastAPI\", \"Django\", \"REST\", \"gRPC\"],\n        ),\n        SkillCategory(\n            category=\"Data\",\n            items=[\"PostgreSQL\", \"Redis\", \"Kafka\", \"ClickHouse\"],\n        ),\n        SkillCategory(\n            category=\"Ops\",\n            items=[\"Docker\", \"Kubernetes\", \"Terraform\", \"Prometheus\"],\n        ),\n    ],\n    contact=Contact(\n        email=\"hello@example.com\",\n        phone=\"+1 (312) 555-0199\",\n        location=\"Chicago, IL\",\n        links=[\n            ContactLink(label=\"LinkedIn\", url=\"https://linkedin.com/in/example\"),\n            ContactLink(label=\"GitHub\", url=\"https://github.com/example\"),\n        ],\n    ),\n)\n\n\n@app.get(\"/api/portfolio\", response_model=PortfolioResponse)\ndef get_portfolio() -> PortfolioResponse:\n    return PORTFOLIO\n"
+    },
+    {
+      "path": "pyproject.toml",
+      "content": "[project]\nname = \"portfolio-api\"\nversion = \"0.1.0\"\ndescription = \"FastAPI backend for one pager portfolio\"\nrequires-python = \">=3.10\"\ndependencies = [\n  \"fastapi>=0.110\",\n  \"uvicorn>=0.29\",\n  \"pydantic>=2.0\"\n]\n\n[project.optional-dependencies]\ndev = [\n  \"pytest>=8.0\",\n  \"httpx>=0.26\",\n  \"playwright>=1.42\"\n]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\n"
+    },
+    {
+      "path": "tests/test_api.py",
+      "content": "from fastapi.testclient import TestClient\n\nfrom app.main import app\n\nclient = TestClient(app)\n\n\ndef test_portfolio_schema():\n    response = client.get(\"/api/portfolio\")\n    assert response.status_code == 200\n    data = response.json()\n\n    assert set(data.keys()) == {\"hero\", \"projects\", \"skills\", \"contact\"}\n\n    hero = data[\"hero\"]\n    assert isinstance(hero[\"name\"], str)\n    assert isinstance(hero[\"highlights\"], list)\n\n    projects = data[\"projects\"]\n    assert isinstance(projects, list)\n    assert len(projects) >= 1\n    assert \"name\" in projects[0]\n    assert \"stack\" in projects[0]\n\n    skills = data[\"skills\"]\n    assert isinstance(skills, list)\n    assert len(skills) >= 1\n    assert \"category\" in skills[0]\n\n    contact = data[\"contact\"]\n    assert \"email\" in contact\n    assert \"links\" in contact\n"
+    }
+  ],
+  "file_index": [
+    "app/__init__.py",
+    "app/main.py",
+    "pyproject.toml",
+    "tests/test_api.py"
+  ],
+  "paths": {
+    "run_dir": "runs/20260202_154829",
+    "workspace_dir": "runs/20260202_154829/workspace",
+    "plan_path": "runs/20260202_154829/plan.json",
+    "lead_raw_path": "runs/20260202_154829/lead_raw.txt",
+    "input_path": "runs/20260202_154829/input.txt"
+  }
+}
+
+Stack requirements:
+- Backend: Python + FastAPI
+- Frontend: React
+- Run with uv
+- Tests: pytest, Playwright for e2e
+- Prefer a no-build frontend (React via CDN) to keep everything runnable with uv only.
+
+You must output JSON with this schema:
+{
+  "files": [
+    {"path": "relative/path.py", "content": "..."}
+  ],
+  "notes": "short explanation",
+  "handoff": [
+    {"to": "frontend", "title": "...", "description": "...", "acceptance": "..."}
+  ]
+}
+
+Rules:
+- Output only JSON (no markdown).
+- Provide complete file contents for each path.
+- Paths must be relative to the output workspace root.
+- Only include handoff entries if you need another agent to follow up.
+- If you are a tester and you detect or expect failures, include handoff details for the responsible agent.
+- If you introduce new dependencies (for tests or runtime), update the project's pyproject.toml.

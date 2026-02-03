@@ -1,0 +1,19 @@
+{
+  "feature": "one pager portfolio",
+  "task": {
+    "id": "T1",
+    "role": "backend",
+    "title": "FastAPI service for portfolio data",
+    "description": "Create a FastAPI app that serves a single JSON payload for the portfolio (hero, about, projects, skills, contact). Include a health endpoint. Use uv for running.",
+    "acceptance": "`GET /api/portfolio` returns the expected JSON schema and `GET /health` returns 200."
+  },
+  "files": [],
+  "file_index": [],
+  "paths": {
+    "run_dir": "runs/20260202_153205",
+    "workspace_dir": "runs/20260202_153205/workspace",
+    "plan_path": "runs/20260202_153205/plan.json",
+    "lead_raw_path": "runs/20260202_153205/lead_raw.txt",
+    "input_path": "runs/20260202_153205/input.txt"
+  }
+}

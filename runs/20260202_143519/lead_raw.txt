@@ -1,0 +1,1 @@
+{"tasks":[{"id":"T1","title":"Implement hello world output","description":"Create the minimal entry point or script that outputs \"hello world\" when run.","acceptance":"Running the project’s default start command prints exactly: hello world"}]}

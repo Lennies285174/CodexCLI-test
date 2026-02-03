@@ -1,0 +1,7 @@
+Verification
+Steps:
+1) Run `python3 main.py` from the repository root.
+Expected output:
+hello world
+Result:
+Not executed in this environment; by inspection of `main.py`, running it will print "hello world" to stdout.

@@ -1,0 +1,19 @@
+{
+  "feature": "one pager portfolio",
+  "task": {
+    "id": "T1",
+    "role": "backend",
+    "title": "Create FastAPI skeleton and static asset serving",
+    "description": "Set up a FastAPI app with a health route and configure static file serving for the React build output; include uv run entrypoint.",
+    "acceptance": "Running the app with uv serves /health returning 200 and can serve a placeholder index.html from the static build directory."
+  },
+  "files": [],
+  "file_index": [],
+  "paths": {
+    "run_dir": "runs/20260202_150353",
+    "workspace_dir": "runs/20260202_150353/workspace",
+    "plan_path": "runs/20260202_150353/plan.json",
+    "lead_raw_path": "runs/20260202_150353/lead_raw.txt",
+    "input_path": "runs/20260202_150353/input.txt"
+  }
+}

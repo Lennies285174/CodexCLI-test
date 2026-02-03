@@ -1,0 +1,46 @@
+{
+  "feature": "one pager portfolio",
+  "task": {
+    "id": "T2",
+    "role": "frontend",
+    "title": "React one\u2011pager layout",
+    "description": "Build a single\u2011page React app that consumes `/api/portfolio` and renders sections: hero, about, projects, skills, contact. Include basic responsive layout and navigation anchors.",
+    "acceptance": "Page renders all sections using live API data and works on desktop and mobile widths."
+  },
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "content": ""
+    },
+    {
+      "path": "app/main.py",
+      "content": "from typing import Any, Dict\n\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"Portfolio API\", version=\"1.0.0\")\n\nPORTFOLIO_DATA: Dict[str, Any] = {\n    \"hero\": {\n        \"name\": \"Avery Park\",\n        \"title\": \"Backend Engineer\",\n        \"tagline\": \"Designing resilient APIs and data systems.\",\n        \"location\": \"Chicago, IL\",\n        \"cta\": {\"label\": \"View projects\", \"href\": \"#projects\"},\n    },\n    \"about\": {\n        \"summary\": (\n            \"Backend-focused engineer with a track record of building reliable, \"\n            \"observable, and well-documented services. I focus on clean domain \"\n            \"models, clear APIs, and pragmatic performance wins.\"\n        ),\n        \"highlights\": [\n            \"10+ years shipping production APIs\",\n            \"Hands-on with data pipelines and observability\",\n            \"Mentors teams on testing and reliability\",\n        ],\n    },\n    \"projects\": [\n        {\n            \"id\": \"insight-lake\",\n            \"name\": \"Insight Lake\",\n            \"description\": \"Streaming ingestion and query API for product analytics.\",\n            \"stack\": [\"FastAPI\", \"PostgreSQL\", \"Redis\", \"Kafka\"],\n            \"impact\": \"99.95% uptime and 40% faster dashboards.\",\n            \"links\": {\n                \"demo\": \"https://example.com/insight-lake\",\n                \"repo\": \"https://github.com/example/insight-lake\",\n            },\n            \"featured\": True,\n        },\n        {\n            \"id\": \"cargo-signal\",\n            \"name\": \"Cargo Signal\",\n            \"description\": \"Fleet tracking service with realtime ETA and anomaly alerts.\",\n            \"stack\": [\"FastAPI\", \"TimescaleDB\", \"AWS\", \"SQS\"],\n            \"impact\": \"Reduced missed deliveries by 18%.\",\n            \"links\": {\n                \"demo\": \"https://example.com/cargo-signal\",\n                \"repo\": \"https://github.com/example/cargo-signal\",\n            },\n            \"featured\": True,\n        },\n        {\n            \"id\": \"relay-status\",\n            \"name\": \"Relay Status\",\n            \"description\": \"Service health dashboard with incident timelines.\",\n            \"stack\": [\"FastAPI\", \"SQLite\", \"Docker\"],\n            \"impact\": \"Cut triage time by 25%.\",\n            \"links\": {\n                \"demo\": \"https://example.com/relay-status\",\n                \"repo\": \"https://github.com/example/relay-status\",\n            },\n            \"featured\": False,\n        },\n    ],\n    \"skills\": {\n        \"languages\": [\"Python\", \"Go\", \"TypeScript\", \"SQL\"],\n        \"frameworks\": [\"FastAPI\", \"Django\", \"Flask\"],\n        \"datastores\": [\"PostgreSQL\", \"Redis\", \"SQLite\"],\n        \"cloud\": [\"AWS\", \"Docker\", \"Kubernetes\"],\n        \"tools\": [\"GitHub Actions\", \"Terraform\", \"Prometheus\", \"Grafana\"],\n    },\n    \"contact\": {\n        \"email\": \"hello@example.com\",\n        \"phone\": \"+1-555-555-5555\",\n        \"location\": \"Chicago, IL\",\n        \"availability\": \"Open to backend and platform roles.\",\n        \"social\": {\n            \"github\": \"https://github.com/example\",\n            \"linkedin\": \"https://linkedin.com/in/example\",\n        },\n    },\n}\n\n\n@app.get(\"/health\")\ndef health() -> Dict[str, str]:\n    return {\"status\": \"ok\"}\n\n\n@app.get(\"/api/portfolio\")\ndef get_portfolio() -> Dict[str, Any]:\n    return PORTFOLIO_DATA\n"
+    },
+    {
+      "path": "e2e/test_health_e2e.py",
+      "content": "import socket\nimport threading\nimport time\n\nimport pytest\nimport uvicorn\n\nfrom app.main import app\n\n\ndef _get_free_port() -> int:\n    sock = socket.socket()\n    sock.bind((\"127.0.0.1\", 0))\n    port = sock.getsockname()[1]\n    sock.close()\n    return port\n\n\n@pytest.fixture(scope=\"session\")\ndef server_url() -> str:\n    port = _get_free_port()\n    config = uvicorn.Config(app, host=\"127.0.0.1\", port=port, log_level=\"warning\")\n    server = uvicorn.Server(config=config)\n    thread = threading.Thread(target=server.run, daemon=True)\n    thread.start()\n\n    deadline = time.time() + 5\n    while not server.started and time.time() < deadline:\n        time.sleep(0.05)\n\n    if not server.started:\n        server.should_exit = True\n        thread.join(timeout=2)\n        raise RuntimeError(\"Uvicorn server failed to start for e2e tests.\")\n\n    yield f\"http://127.0.0.1:{port}\"\n\n    server.should_exit = True\n    thread.join(timeout=5)\n\n\ndef test_health_e2e(page, server_url: str) -> None:\n    response = page.goto(f\"{server_url}/health\")\n    assert response is not None\n    assert response.status == 200\n    payload = response.json()\n    assert payload == {\"status\": \"ok\"}\n"
+    },
+    {
+      "path": "pyproject.toml",
+      "content": "[project]\nname = \"portfolio-backend\"\nversion = \"0.1.0\"\ndescription = \"FastAPI service for portfolio data\"\nrequires-python = \">=3.11\"\ndependencies = [\n  \"fastapi>=0.110.0\",\n  \"uvicorn>=0.27.0\",\n]\n\n[project.optional-dependencies]\ndev = [\n  \"pytest>=7.4.0\",\n  \"httpx>=0.27.0\",\n  \"playwright>=1.42.0\",\n  \"pytest-playwright>=0.4.0\",\n]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\", \"e2e\"]\n"
+    },
+    {
+      "path": "tests/test_api.py",
+      "content": "from fastapi.testclient import TestClient\n\nfrom app.main import app\n\nclient = TestClient(app)\n\n\ndef test_health() -> None:\n    response = client.get(\"/health\")\n    assert response.status_code == 200\n    assert response.json() == {\"status\": \"ok\"}\n\n\ndef test_portfolio_schema() -> None:\n    response = client.get(\"/api/portfolio\")\n    assert response.status_code == 200\n    payload = response.json()\n    for key in [\"hero\", \"about\", \"projects\", \"skills\", \"contact\"]:\n        assert key in payload\n    assert isinstance(payload[\"projects\"], list)\n    assert payload[\"projects\"]\n    assert \"name\" in payload[\"hero\"]\n    assert \"summary\" in payload[\"about\"]\n    assert isinstance(payload[\"skills\"], dict)\n    assert \"email\" in payload[\"contact\"]\n"
+    }
+  ],
+  "file_index": [
+    "app/__init__.py",
+    "app/main.py",
+    "e2e/test_health_e2e.py",
+    "pyproject.toml",
+    "tests/test_api.py"
+  ],
+  "paths": {
+    "run_dir": "runs/20260202_153205",
+    "workspace_dir": "runs/20260202_153205/workspace",
+    "plan_path": "runs/20260202_153205/plan.json",
+    "lead_raw_path": "runs/20260202_153205/lead_raw.txt",
+    "input_path": "runs/20260202_153205/input.txt"
+  }
+}

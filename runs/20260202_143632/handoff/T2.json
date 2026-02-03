@@ -1,0 +1,17 @@
+{
+  "feature": "hello world",
+  "task": {
+    "id": "T2",
+    "title": "Implement output",
+    "description": "Add the minimal code to produce 'hello world' in the agreed location (e.g., main entry point or handler).",
+    "acceptance": "Running the app shows exactly 'hello world' in the specified context."
+  },
+  "files": [],
+  "paths": {
+    "run_dir": "runs/20260202_143632",
+    "output_dir": "runs/20260202_143632/output",
+    "plan_path": "runs/20260202_143632/plan.json",
+    "lead_raw_path": "runs/20260202_143632/lead_raw.txt",
+    "input_path": "runs/20260202_143632/input.txt"
+  }
+}

@@ -1,0 +1,1 @@
+{"files":[{"path":"main.py","content":"if __name__ == \"__main__\":\n    print(\"hello world\")\n"}],"notes":"Added minimal Python entry point that prints hello world."}

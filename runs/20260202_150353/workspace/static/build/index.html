@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One Pager Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f3ee;
+        --ink: #1e1b16;
+        --muted: #6b6257;
+        --brand: #c5532f;
+        --brand-2: #1f6f6a;
+        --card: #fff7ec;
+        --stroke: rgba(30, 27, 22, 0.12);
+        --shadow: 0 20px 60px rgba(30, 27, 22, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top left, #fff0d8 0%, transparent 40%),
+          radial-gradient(circle at 90% 10%, #e7f3f2 0%, transparent 42%),
+          var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .page {
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 20% 35%, rgba(197, 83, 47, 0.08), transparent 45%),
+          radial-gradient(circle at 85% 70%, rgba(31, 111, 106, 0.1), transparent 45%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .container {
+        width: min(1100px, 92vw);
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: rgba(247, 243, 238, 0.9);
+        border-bottom: 1px solid var(--stroke);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-badge {
+        width: 10px;
+        height: 10px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        border-radius: 50%;
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      .site-nav a {
+        padding: 6px 10px;
+        border-radius: 999px;
+        transition: background 0.2s ease;
+      }
+
+      .site-nav a:hover {
+        background: rgba(30, 27, 22, 0.08);
+      }
+
+      .primary-btn {
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: 0;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        padding-top: 96px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2.2rem, 4vw, 3.6rem);
+        margin: 0 0 12px 0;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .tagline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--stroke);
+        background: #fff;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+
+      .secondary-btn {
+        border: 1px solid var(--stroke);
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: #fff;
+        font-weight: 600;
+      }
+
+      .profile-card {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 28px;
+        border: 1px solid var(--stroke);
+        box-shadow: var(--shadow);
+      }
+
+      .profile-card h3 {
+        font-family: "Space Grotesk", sans-serif;
+        margin: 0 0 8px 0;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .metric {
+        background: #fff;
+        border-radius: 16px;
+        padding: 12px;
+        border: 1px solid var(--stroke);
+        text-align: center;
+      }
+
+      .metric span {
+        display: block;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        margin: 0 0 12px 0;
+      }
+
+      .section-subtitle {
+        color: var(--muted);
+        margin: 0 0 28px 0;
+        max-width: 680px;
+        line-height: 1.7;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 20px;
+        border: 1px solid var(--stroke);
+        box-shadow: 0 12px 30px rgba(30, 27, 22, 0.08);
+      }
+
+      .card h4 {
+        font-family: "Space Grotesk", sans-serif;
+        margin: 0 0 8px 0;
+      }
+
+      .card p {
+        margin: 0 0 12px 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--stroke);
+        background: #fff;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+
+      .contact-card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 20px;
+        border: 1px solid var(--stroke);
+      }
+
+      .contact-card h4 {
+        margin: 0 0 10px 0;
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .footer {
+        padding: 30px 0 60px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .metrics {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .header-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .site-nav {
+          width: 100%;
+          gap: 8px;
+        }
+
+        .hero {
+          padding-top: 72px;
+        }
+
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">Loading...</div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script>
+      const e = React.createElement;
+
+      const navLinks = [
+        { href: "#home", label: "Home" },
+        { href: "#about", label: "About" },
+        { href: "#projects", label: "Projects" },
+        { href: "#skills", label: "Skills" },
+        { href: "#contact", label: "Contact" },
+      ];
+
+      const projects = [
+        {
+          title: "Atlas Logistics",
+          description:
+            "Interactive operations dashboard with real-time inventory, anomaly alerts, and route heatmaps.",
+          tags: ["React", "D3", "FastAPI"],
+        },
+        {
+          title: "Café Reserve",
+          description:
+            "E-commerce storefront redesign focused on storytelling, quick reorders, and subscription flows.",
+          tags: ["UX", "Design Systems", "Stripe"],
+        },
+        {
+          title: "Pulse Metrics",
+          description:
+            "Analytics platform that compresses complex KPI data into clear, weekly decision briefs.",
+          tags: ["Data Viz", "TypeScript", "Node"],
+        },
+      ];
+
+      const skills = [
+        "React",
+        "TypeScript",
+        "Design Systems",
+        "Motion",
+        "Accessibility",
+        "Data Visualization",
+        "FastAPI",
+        "Figma",
+        "Storytelling",
+      ];
+
+      const contactItems = [
+        {
+          title: "Email",
+          value: "hello@studio.com",
+          note: "Best for project inquiries",
+        },
+        {
+          title: "Location",
+          value: "Remote • NYC / Austin",
+          note: "Open to hybrid collaborations",
+        },
+        {
+          title: "Availability",
+          value: "Booking for Q2",
+          note: "2 new client slots",
+        },
+      ];
+
+      function Section(props) {
+        return e(
+          "section",
+          { id: props.id, className: "section" },
+          e("div", { className: "container" }, props.children)
+        );
+      }
+
+      function App() {
+        return e(
+          "div",
+          { className: "page" },
+          e(
+            "header",
+            { className: "site-header" },
+            e(
+              "div",
+              { className: "container header-inner" },
+              e(
+                "div",
+                { className: "brand" },
+                e("span", { className: "brand-badge" }),
+                "Mira Kline"
+              ),
+              e(
+                "nav",
+                { className: "site-nav" },
+                navLinks.map((link) =>
+                  e(
+                    "a",
+                    { key: link.href, href: link.href },
+                    link.label
+                  )
+                )
+              ),
+              e(
+                "a",
+                { className: "primary-btn", href: "#contact" },
+                "Let’s talk"
+              )
+            )
+          ),
+          e(
+            "main",
+            null,
+            e(
+              "section",
+              { id: "home", className: "section hero" },
+              e(
+                "div",
+                { className: "container hero-grid" },
+                e(
+                  "div",
+                  null,
+                  e(
+                    "div",
+                    { className: "tagline" },
+                    "Frontend Designer • Product Strategy"
+                  ),
+                  e("h1", null, "Crafting digital products that feel alive."),
+                  e(
+                    "p",
+                    null,
+                    "I design and build memorable interfaces for ambitious teams. My focus is on clear storytelling, thoughtful interaction, and performance that scales."
+                  ),
+                  e(
+                    "div",
+                    { className: "hero-actions" },
+                    e(
+                      "a",
+                      { className: "primary-btn", href: "#projects" },
+                      "View work"
+                    ),
+                    e(
+                      "a",
+                      { className: "secondary-btn", href: "#contact" },
+                      "Book a call"
+                    )
+                  )
+                ),
+                e(
+                  "div",
+                  { className: "profile-card" },
+                  e("h3", null, "Snapshot"),
+                  e(
+                    "p",
+                    null,
+                    "I partner with founders to translate complex ideas into simple, premium experiences."
+                  ),
+                  e(
+                    "div",
+                    { className: "metrics" },
+                    e(
+                      "div",
+                      { className: "metric" },
+                      e("span", null, "8+"),
+                      "Years"
+                    ),
+                    e(
+                      "div",
+                      { className: "metric" },
+                      e("span", null, "45"),
+                      "Launches"
+                    ),
+                    e(
+                      "div",
+                      { className: "metric" },
+                      e("span", null, "12"),
+                      "Teams"
+                    )
+                  )
+                )
+              )
+            ),
+            e(
+              Section,
+              { id: "about" },
+              e("h2", { className: "section-title" }, "About"),
+              e(
+                "p",
+                { className: "section-subtitle" },
+                "I’m a frontend developer who bridges product strategy and design execution. My work blends clean architecture with bold visual systems so teams can move fast without losing polish."
+              ),
+              e(
+                "div",
+                { className: "cards" },
+                e(
+                  "div",
+                  { className: "card" },
+                  e("h4", null, "Product Thinking"),
+                  e(
+                    "p",
+                    null,
+                    "I map journeys, align stakeholders, and create MVPs that deliver immediate clarity."
+                  )
+                ),
+                e(
+                  "div",
+                  { className: "card" },
+                  e("h4", null, "Visual Systems"),
+                  e(
+                    "p",
+                    null,
+                    "Design systems with expressive typography, flexible components, and intuitive tokens."
+                  )
+                ),
+                e(
+                  "div",
+                  { className: "card" },
+                  e("h4", null, "Execution"),
+                  e(
+                    "p",
+                    null,
+                    "I ship responsive React interfaces with performance, accessibility, and motion baked in."
+                  )
+                )
+              )
+            ),
+            e(
+              Section,
+              { id: "projects" },
+              e("h2", { className: "section-title" }, "Projects"),
+              e(
+                "p",
+                { className: "section-subtitle" },
+                "Recent work focused on narrative-driven interfaces and data-rich experiences."
+              ),
+              e(
+                "div",
+                { className: "cards" },
+                projects.map((project) =>
+                  e(
+                    "div",
+                    { key: project.title, className: "card" },
+                    e("h4", null, project.title),
+                    e("p", null, project.description),
+                    e(
+                      "div",
+                      { className: "pill-list" },
+                      project.tags.map((tag) =>
+                        e("span", { key: tag, className: "pill" }, tag)
+                      )
+                    )
+                  )
+                )
+              )
+            ),
+            e(
+              Section,
+              { id: "skills" },
+              e("h2", { className: "section-title" }, "Skills"),
+              e(
+                "p",
+                { className: "section-subtitle" },
+                "A focused stack built for modern product teams." 
+              ),
+              e(
+                "div",
+                { className: "pill-list" },
+                skills.map((skill) => e("span", { key: skill, className: "pill" }, skill))
+              )
+            ),
+            e(
+              Section,
+              { id: "contact" },
+              e("h2", { className: "section-title" }, "Contact"),
+              e(
+                "p",
+                { className: "section-subtitle" },
+                "Share a brief about your product, timeline, and scope. I’ll respond within 48 hours."
+              ),
+              e(
+                "div",
+                { className: "contact-grid" },
+                contactItems.map((item) =>
+                  e(
+                    "div",
+                    { key: item.title, className: "contact-card" },
+                    e("h4", null, item.title),
+                    e("p", null, item.value),
+                    e("p", { className: "section-subtitle" }, item.note)
+                  )
+                )
+              )
+            )
+          ),
+          e(
+            "footer",
+            { className: "footer" },
+            e(
+              "div",
+              { className: "container" },
+              "© 2026 Mira Kline. Crafted with intention."
+            )
+          )
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(e(App));
+    </script>
+  </body>
+</html>

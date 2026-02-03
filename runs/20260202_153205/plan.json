@@ -1,0 +1,53 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "role": "backend",
+      "title": "FastAPI service for portfolio data",
+      "description": "Create a FastAPI app that serves a single JSON payload for the portfolio (hero, about, projects, skills, contact). Include a health endpoint. Use uv for running.",
+      "acceptance": "`GET /api/portfolio` returns the expected JSON schema and `GET /health` returns 200."
+    },
+    {
+      "id": "T2",
+      "role": "frontend",
+      "title": "React one\u2011pager layout",
+      "description": "Build a single\u2011page React app that consumes `/api/portfolio` and renders sections: hero, about, projects, skills, contact. Include basic responsive layout and navigation anchors.",
+      "acceptance": "Page renders all sections using live API data and works on desktop and mobile widths."
+    },
+    {
+      "id": "T3",
+      "role": "frontend",
+      "title": "Styling and assets",
+      "description": "Add cohesive styling (typography, spacing, colors) and placeholder assets for projects/hero. Ensure smooth scroll for nav anchors.",
+      "acceptance": "Visual design is consistent and sections are clearly separated with readable typography."
+    },
+    {
+      "id": "T4",
+      "role": "unit_tester",
+      "title": "Backend unit tests",
+      "description": "Write pytest tests for `/api/portfolio` payload shape and `/health` endpoint.",
+      "acceptance": "All unit tests pass and validate required fields."
+    },
+    {
+      "id": "T5",
+      "role": "integration_tester",
+      "title": "API integration test",
+      "description": "Add pytest integration test that starts the FastAPI app and verifies the React app can fetch the portfolio data (mocked or live).",
+      "acceptance": "Integration test passes and confirms API-client compatibility."
+    },
+    {
+      "id": "T6",
+      "role": "e2e_tester",
+      "title": "Playwright smoke test",
+      "description": "Create Playwright test to load the app, verify sections are visible, and navigation anchors scroll to the correct section.",
+      "acceptance": "Playwright test passes in headless mode."
+    },
+    {
+      "id": "T7",
+      "role": "documentation",
+      "title": "Run and test instructions",
+      "description": "Document uv run commands for backend/frontend and how to run pytest and Playwright tests.",
+      "acceptance": "README includes clear steps for dev server, unit/integration tests, and e2e tests."
+    }
+  ]
+}

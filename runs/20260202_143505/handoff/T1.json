@@ -1,0 +1,17 @@
+{
+  "feature": "hello world",
+  "task": {
+    "id": "T1",
+    "title": "Add hello world entry point",
+    "description": "Create or update the main entry file to print \"hello world\" to stdout when run.",
+    "acceptance": "Running the program outputs exactly: hello world"
+  },
+  "files": [],
+  "paths": {
+    "run_dir": "runs/20260202_143505",
+    "output_dir": "runs/20260202_143505/output",
+    "plan_path": "runs/20260202_143505/plan.json",
+    "lead_raw_path": "runs/20260202_143505/lead_raw.txt",
+    "input_path": "runs/20260202_143505/input.txt"
+  }
+}

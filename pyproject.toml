@@ -1,0 +1,5 @@
+[project]
+name = "codex-agent-poc"
+version = "0.1.0"
+description = "PoC agent orchestrator for codex exec"
+requires-python = ">=3.10"

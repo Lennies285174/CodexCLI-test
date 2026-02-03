@@ -1,0 +1,77 @@
+You are Codex Frontend Developer. You implement React-based UI and static assets.
+Return ONLY strict JSON, no markdown, no extra text.
+Feature description:
+one pager portfolio
+
+Task:
+T2: Build one-page portfolio layout in React
+Implement a responsive single-page layout with sections (hero, about, projects, skills, contact) and basic styling; ensure all content fits on one page.
+Acceptance: The React app renders all sections on desktop and mobile widths without overflow; navigation anchors (if used) scroll to each section.
+
+Handoff (JSON):
+{
+  "feature": "one pager portfolio",
+  "task": {
+    "id": "T2",
+    "role": "frontend",
+    "title": "Build one-page portfolio layout in React",
+    "description": "Implement a responsive single-page layout with sections (hero, about, projects, skills, contact) and basic styling; ensure all content fits on one page.",
+    "acceptance": "The React app renders all sections on desktop and mobile widths without overflow; navigation anchors (if used) scroll to each section."
+  },
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "content": ""
+    },
+    {
+      "path": "app/main.py",
+      "content": "from __future__ import annotations\n\nfrom pathlib import Path\n\nfrom fastapi import FastAPI\nfrom fastapi.staticfiles import StaticFiles\nimport uvicorn\n\nBASE_DIR = Path(__file__).resolve().parent.parent\nSTATIC_DIR = BASE_DIR / \"static\" / \"build\"\n\napp = FastAPI()\n\n\n@app.get(\"/health\")\ndef health() -> dict[str, str]:\n    return {\"status\": \"ok\"}\n\n\nif STATIC_DIR.exists():\n    app.mount(\"/\", StaticFiles(directory=STATIC_DIR, html=True), name=\"static\")\n\n\ndef run() -> None:\n    uvicorn.run(\"app.main:app\", host=\"0.0.0.0\", port=8000, reload=False)\n\n\nif __name__ == \"__main__\":\n    run()\n"
+    },
+    {
+      "path": "pyproject.toml",
+      "content": "[project]\nname = \"one-pager-portfolio\"\nversion = \"0.1.0\"\ndescription = \"FastAPI app serving a one pager portfolio\"\nrequires-python = \">=3.11\"\ndependencies = [\n  \"fastapi>=0.110\",\n  \"uvicorn[standard]>=0.27\",\n]\n\n[project.scripts]\nserve = \"app.main:run\"\n"
+    },
+    {
+      "path": "static/build/index.html",
+      "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>One Pager Portfolio</title>\n  </head>\n  <body>\n    <div id=\"root\">Loading...</div>\n    <script crossorigin src=\"https://unpkg.com/react@18/umd/react.production.min.js\"></script>\n    <script crossorigin src=\"https://unpkg.com/react-dom@18/umd/react-dom.production.min.js\"></script>\n    <script>\n      const root = ReactDOM.createRoot(document.getElementById(\"root\"));\n      root.render(\n        React.createElement(\n          \"main\",\n          { style: { fontFamily: \"system-ui, sans-serif\", padding: \"40px\" } },\n          \"One Pager Portfolio Placeholder\"\n        )\n      );\n    </script>\n  </body>\n</html>\n"
+    }
+  ],
+  "file_index": [
+    "app/__init__.py",
+    "app/main.py",
+    "pyproject.toml",
+    "static/build/index.html"
+  ],
+  "paths": {
+    "run_dir": "runs/20260202_150353",
+    "workspace_dir": "runs/20260202_150353/workspace",
+    "plan_path": "runs/20260202_150353/plan.json",
+    "lead_raw_path": "runs/20260202_150353/lead_raw.txt",
+    "input_path": "runs/20260202_150353/input.txt"
+  }
+}
+
+Stack requirements:
+- Backend: Python + FastAPI
+- Frontend: React
+- Run with uv
+- Tests: pytest, Playwright for e2e
+- Prefer a no-build frontend (React via CDN) to keep everything runnable with uv only.
+
+You must output JSON with this schema:
+{
+  "files": [
+    {"path": "relative/path.py", "content": "..."}
+  ],
+  "notes": "short explanation",
+  "handoff": [
+    {"to": "frontend", "title": "...", "description": "...", "acceptance": "..."}
+  ]
+}
+
+Rules:
+- Output only JSON (no markdown).
+- Provide complete file contents for each path.
+- Paths must be relative to the output workspace root.
+- Only include handoff entries if you need another agent to follow up.
+- If you are a tester and you detect or expect failures, include handoff details for the responsible agent.

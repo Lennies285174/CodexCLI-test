@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Confirm scope",
+      "description": "Clarify where and how to implement the 'hello world' feature (e.g., CLI output, web page, or API response) and the target language/runtime.",
+      "acceptance": "Target output, location, and language are explicitly agreed."
+    },
+    {
+      "id": "T2",
+      "title": "Implement output",
+      "description": "Add the minimal code to produce 'hello world' in the agreed location (e.g., main entry point or handler).",
+      "acceptance": "Running the app shows exactly 'hello world' in the specified context."
+    },
+    {
+      "id": "T3",
+      "title": "Validate behavior",
+      "description": "Run or describe the simplest check (manual or automated) to verify the output.",
+      "acceptance": "Verification steps and result are documented or observed."
+    }
+  ]
+}

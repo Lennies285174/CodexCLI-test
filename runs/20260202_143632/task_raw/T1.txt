@@ -1,0 +1,1 @@
+{"files":[],"notes":"Need scope confirmation to proceed: should 'hello world' be a CLI output, a web page response, or an API response? Which language/runtime and where in the repo should it live?"}

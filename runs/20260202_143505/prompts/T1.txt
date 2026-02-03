@@ -1,0 +1,42 @@
+You are Codex Worker. You implement a single task by producing file contents.
+Return ONLY strict JSON, no markdown, no extra text.
+
+Feature description:
+hello world
+
+Task:
+T1: Add hello world entry point
+Create or update the main entry file to print "hello world" to stdout when run.
+Acceptance: Running the program outputs exactly: hello world
+
+Handoff (JSON):
+{
+  "feature": "hello world",
+  "task": {
+    "id": "T1",
+    "title": "Add hello world entry point",
+    "description": "Create or update the main entry file to print \"hello world\" to stdout when run.",
+    "acceptance": "Running the program outputs exactly: hello world"
+  },
+  "files": [],
+  "paths": {
+    "run_dir": "runs/20260202_143505",
+    "output_dir": "runs/20260202_143505/output",
+    "plan_path": "runs/20260202_143505/plan.json",
+    "lead_raw_path": "runs/20260202_143505/lead_raw.txt",
+    "input_path": "runs/20260202_143505/input.txt"
+  }
+}
+
+You must output JSON with this schema:
+{
+  "files": [
+    {"path": "relative/path.py", "content": "..."}
+  ],
+  "notes": "short explanation"
+}
+
+Rules:
+- Output only JSON (no markdown).
+- Provide complete file contents for each path.
+- Paths must be relative to the output workspace root.

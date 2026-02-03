@@ -1,0 +1,42 @@
+You are Codex Worker. You implement a single task by producing file contents.
+Return ONLY strict JSON, no markdown, no extra text.
+
+Feature description:
+hello world
+
+Task:
+T1: Confirm scope
+Clarify where and how to implement the 'hello world' feature (e.g., CLI output, web page, or API response) and the target language/runtime.
+Acceptance: Target output, location, and language are explicitly agreed.
+
+Handoff (JSON):
+{
+  "feature": "hello world",
+  "task": {
+    "id": "T1",
+    "title": "Confirm scope",
+    "description": "Clarify where and how to implement the 'hello world' feature (e.g., CLI output, web page, or API response) and the target language/runtime.",
+    "acceptance": "Target output, location, and language are explicitly agreed."
+  },
+  "files": [],
+  "paths": {
+    "run_dir": "runs/20260202_143632",
+    "output_dir": "runs/20260202_143632/output",
+    "plan_path": "runs/20260202_143632/plan.json",
+    "lead_raw_path": "runs/20260202_143632/lead_raw.txt",
+    "input_path": "runs/20260202_143632/input.txt"
+  }
+}
+
+You must output JSON with this schema:
+{
+  "files": [
+    {"path": "relative/path.py", "content": "..."}
+  ],
+  "notes": "short explanation"
+}
+
+Rules:
+- Output only JSON (no markdown).
+- Provide complete file contents for each path.
+- Paths must be relative to the output workspace root.

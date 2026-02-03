@@ -1,0 +1,8 @@
+## test
+$ uv run pytest tests/test_api.py
+exit: 2
+--- stdout ---
+
+--- stderr ---
+error: Failed to spawn: `pytest`
+  Caused by: No such file or directory (os error 2)
